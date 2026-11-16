@@ -1,4 +1,4 @@
-# Projeto de Agente — Equipe Professor
+# Projeto de Agente — Equipe 01
 
 Repositório da equipe para a disciplina **Tópicos Especiais em Inteligência Artificial — Agentes Inteligentes e suas Aplicações** (IFES Serra, 2026/2).
 
@@ -14,13 +14,17 @@ Repositório da equipe para a disciplina **Tópicos Especiais em Inteligência A
 
 ## Nosso problema
 
-*Agente Tutor*
+Triagem de contestações de pagamento na *Aura Pagamentos*, uma fintech fictícia. O analista precisa achar a causa de uma contestação escrita em texto livre, mas as evidências estão espalhadas em cinco consultas.
+
+O Marco 1 compara um *workflow* de rotas fixas com um agente que escolhe as consultas. Veja `docs/canvas.md` e `docs/limitacoes.md`.
 
 ## Como rodar
 
 ```bash
 pip install -r requirements.txt
 cp .env.example .env        # depois edite o .env com sua chave
+python testes.py            # autotestes do Marco 1, sem rede e sem gastar token
+python rodar_benchmark.py   # rodada das duas formas, cerca de 10 min (usa GROQ_API_KEY)
 python src/exemplo_chamada.py
 ```
 
@@ -30,12 +34,19 @@ python src/exemplo_chamada.py
 .env.example          modelo de configuração — copie para .env e preencha
 .env                  suas chaves. NUNCA vai para o GitHub (está no .gitignore)
 requirements.txt      bibliotecas do projeto
+aura/                 Marco 1: mundo sintético, consultas, workflow, agente e medição
+testes.py             autotestes do Marco 1, sem rede
+rodar_benchmark.py    rodada das duas formas; grava em resultados/
+resultados/           tabela e rastro da rodada oficial do Marco 1
+resultados_rodada1/   primeira rodada, com as falhas da API
+projeto_fintech_contestacoes.ipynb  a mesma lógica, para rodar no Colab
 src/llm.py            cliente único de LLM, usado por todo o projeto
 src/exemplo_chamada.py  primeira chamada, do Encontro 2
 src/membros/<nome>/   sua pasta pessoal — só você edita arquivos aqui
 src/agente/           código compartilhado do agente (a partir do Encontro 5)
 dados/                dados sintéticos ou anonimizados. Nada confidencial.
 docs/canvas.md        canvas de problema da equipe
+docs/limitacoes.md    limitações do Marco 1, com rastro
 docs/atas/            ata de cada reunião de equipe
 evals/                casos de teste do agente (a partir do Encontro 13)
 ```

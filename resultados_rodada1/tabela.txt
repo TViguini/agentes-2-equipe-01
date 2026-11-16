@@ -1,0 +1,15 @@
+  caso      forma  LLM  cons  tokens         US$  causa
+----------------------------------------------------------
+ T-201   workflow    3     2    1137    0.000185    SIM
+ T-202   workflow    3     2    1193    0.000209    SIM
+ T-203   workflow    3     2    1238    0.000213    nao
+ T-204   workflow    3     3    1553    0.000313    SIM
+ T-205   workflow    3     3    1288    0.000223    SIM
+ T-201     agente    5     4    4631    0.000488    SIM
+ T-202     agente    3     2    2768    0.000359    SIM
+ T-203     agente    3     2    1522    0.000148    nao
+ T-204     agente    3     2    1486    0.000148    nao
+ T-205     agente    4     3    3610    0.000398    SIM
+----------------------------------------------------------
+workflow: 4/5 causas | US$ 0.001143 | 6409 tokens
+  agente: 3/5 causas | US$ 0.001542 | 14017 tokens

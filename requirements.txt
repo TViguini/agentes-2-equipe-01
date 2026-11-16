@@ -6,10 +6,10 @@
 # Cliente de LLM. Usamos a biblioteca da OpenAI mesmo com Gemini, Groq e
 # Ollama, porque os três expõem endpoint compatível — é o que permite trocar
 # de provedor mudando apenas o .env.
-openai>=1.0
+openai==1.109.1      # versão usada na rodada oficial do Marco 1
 
 # Carrega o .env como variáveis de ambiente.
-python-dotenv>=1.0
+python-dotenv==1.0.1
 
 # Validação de saída estruturada (Encontro 4).
 pydantic>=2.0
