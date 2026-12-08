@@ -1,0 +1,72 @@
+{
+ "marcos.silva": [
+  {
+   "chamado": "T-201",
+   "fatos": [
+    "consultar_extrato: marcos.silva (2 lancamentos): TX-101A | 2026-09-22 07:42 | padaria estrela | R$ 38.50 | canal: cartao_credito | NSU: 9812401; TX-101B | 2026",
+    "status_transacao_adquirente: TX-101A: status CAPTURADA; liquidada: True; detalhes: venda confirmada",
+    "status_transacao_adquirente: TX-101B: status CAPTURADA; liquidada: True; detalhes: venda confirmada (duplicada)"
+   ],
+   "artigos": [
+    "KB-004",
+    "KB-001",
+    "KB-003"
+   ]
+  }
+ ],
+ "juliana.costa": [
+  {
+   "chamado": "T-202",
+   "fatos": [
+    "consultar_extrato: juliana.costa (2 lancamentos): TX-102 | 2026-09-20 14:00 | cinestream assinaturas | R$ 49.90 | canal: cartao_credito | NSU: 8723411; TX-098 ",
+    "status_transacao_adquirente: TX-102: status CAPTURADA; liquidada: True; detalhes: venda online confirmada; cancelamento informado pelo lojista ha 2 dias (em processament"
+   ],
+   "artigos": [
+    "KB-003",
+    "KB-002",
+    "KB-001"
+   ]
+  }
+ ],
+ "camila.rocha": [
+  {
+   "chamado": "T-204",
+   "fatos": [
+    "consultar_extrato: camila.rocha (2 lancamentos): TX-104 | 2026-09-22 03:15 | chave pix celular desconhecido | R$ 2800.00 | canal: pix | NSU: 4399120; TX-094 | ",
+    "status_transacao_adquirente: TX-104: status LIQUIDADA_PIX; liquidada: True; detalhes: transferencia concluida para titular terceiro"
+   ],
+   "artigos": [
+    "KB-005",
+    "KB-002",
+    "KB-006"
+   ]
+  },
+  {
+   "chamado": "T-207",
+   "fatos": [
+    "consultar_extrato: camila.rocha (1 lancamentos): TX-104 | 2026-09-22 03:15 | chave pix celular desconhecido | R$ 2800.00 | canal: pix | NSU: 4399120",
+    "status_transacao_adquirente: TX-104: status LIQUIDADA_PIX; liquidada: True; detalhes: transferencia concluida para titular terceiro"
+   ],
+   "artigos": [
+    "KB-005",
+    "KB-006",
+    "KB-002"
+   ]
+  }
+ ],
+ "lucas.martins": [
+  {
+   "chamado": "T-205",
+   "fatos": [
+    "consultar_extrato: lucas.martins (2 lancamentos): TX-105 | 2026-09-21 21:40 | joalheria ouro fino shopping | R$ 1200.00 | canal: cartao_credito | NSU: 3211099;",
+    "status_transacao_adquirente: TX-105: status CAPTURADA; liquidada: True; detalhes: transacao presencial em terminal POS aprovada",
+    "analise_risco_antifraude: TX-105: autenticacao chip_e_senha_fisica_digitada; presenca presencial; score_risco 25/100"
+   ],
+   "artigos": [
+    "KB-002",
+    "KB-004",
+    "KB-006"
+   ]
+  }
+ ]
+}

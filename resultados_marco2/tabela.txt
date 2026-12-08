@@ -1,0 +1,60 @@
+Rodada 1
+  caso     forma LLM cons mem grd tokens       US$  causa  KB   apurou  quadrante
+--------------------------------------------------------------------------------------------
+ T-201  workflow   3    3   -   0   1536  0.000227    SIM  SIM     sim  apurou e acertou
+ T-202  workflow   3    2   -   0   1523  0.000246    SIM  SIM     sim  apurou e acertou
+ T-203  workflow   3    3   -   0   1653  0.000253    SIM  SIM     sim  apurou e acertou
+ T-204  workflow   3    1   -   0   1643  0.000307    SIM  SIM     sim  apurou e acertou
+ T-205  workflow   3    1   -   0   1428  0.000234    SIM  SIM     sim  apurou e acertou
+ T-206  workflow   3    3 sim   0   1900  0.000299    SIM  SIM     sim  apurou e acertou
+ T-207  workflow   3    2 sim   0   1990  0.000380    SIM  SIM     sim  apurou e acertou
+ T-201    agente   6    3   -   1   6504  0.000658    SIM  SIM     sim  apurou e acertou
+ T-202    agente   4    2   -   0   4321  0.000514    SIM  SIM     sim  apurou e acertou
+ T-203    agente   3    2   -   0   1673  0.000171    nao  nao     NAO  nao apurou e errou  [ERRO API]
+ T-204    agente   4    2   -   0   4046  0.000454    SIM  SIM     sim  apurou e acertou
+ T-205    agente   5    3   -   0   5056  0.000512    SIM  SIM     sim  apurou e acertou
+ T-206    agente   4    2   -   0   3075  0.000347    nao  nao     NAO  nao apurou e errou  [ERRO API]
+ T-207    agente   6    2 sim   1   8778  0.000954    SIM  SIM     sim  apurou e acertou
+
+Rodada 2
+  caso     forma LLM cons mem grd tokens       US$  causa  KB   apurou  quadrante
+--------------------------------------------------------------------------------------------
+ T-201  workflow   3    3   -   0   1536  0.000227    SIM  SIM     sim  apurou e acertou
+ T-202  workflow   3    2   -   0   1523  0.000246    SIM  SIM     sim  apurou e acertou
+ T-203  workflow   3    3   -   0   1653  0.000253    SIM  SIM     sim  apurou e acertou
+ T-204  workflow   3    1   -   0   1609  0.000297    SIM  SIM     sim  apurou e acertou
+ T-205  workflow   3    1   -   0   1431  0.000235    SIM  SIM     sim  apurou e acertou
+ T-206  workflow   3    3 sim   0   1824  0.000276    SIM  SIM     sim  apurou e acertou
+ T-207  workflow   3    2 sim   0   1990  0.000380    SIM  SIM     sim  apurou e acertou
+ T-201    agente   6    3   -   1   6457  0.000644    SIM  SIM     sim  apurou e acertou
+ T-202    agente   4    2   -   0   4423  0.000547    SIM  SIM     sim  apurou e acertou
+ T-203    agente   6    3   -   1   7787  0.001024    SIM  SIM     sim  apurou e acertou
+ T-204    agente   5    3   -   0   5190  0.000574    SIM  SIM     sim  apurou e acertou
+ T-205    agente   6    4   -   0   6435  0.000684    SIM  SIM     sim  apurou e acertou
+ T-206    agente   5    2 sim   1   7431  0.000792    SIM  SIM     sim  apurou e acertou
+ T-207    agente   5    2 sim   1   7592  0.000870    nao  nao     sim  apurou e errou
+
+Rodada 3
+  caso     forma LLM cons mem grd tokens       US$  causa  KB   apurou  quadrante
+--------------------------------------------------------------------------------------------
+ T-201  workflow   3    3   -   0   1536  0.000227    SIM  SIM     sim  apurou e acertou
+ T-202  workflow   3    2   -   0   1523  0.000246    SIM  SIM     sim  apurou e acertou
+ T-203  workflow   3    3   -   0   1653  0.000253    SIM  SIM     sim  apurou e acertou
+ T-204  workflow   3    1   -   0   1643  0.000307    SIM  SIM     sim  apurou e acertou
+ T-205  workflow   3    1   -   0   1428  0.000234    SIM  SIM     sim  apurou e acertou
+ T-206  workflow   3    3 sim   0   1899  0.000299    SIM  SIM     sim  apurou e acertou
+ T-207  workflow   3    2 sim   0   1990  0.000380    SIM  SIM     sim  apurou e acertou
+ T-201    agente   6    3   -   1   6365  0.000616    SIM  SIM     sim  apurou e acertou
+ T-202    agente   4    2   -   0   4402  0.000538    SIM  SIM     sim  apurou e acertou
+ T-203    agente   6    3   -   1   7766  0.001018    SIM  SIM     sim  apurou e acertou
+ T-204    agente   5    3   -   0   5599  0.000698    SIM  SIM     sim  apurou e acertou
+ T-205    agente   5    3   -   0   5044  0.000509    SIM  SIM     sim  apurou e acertou
+ T-206    agente   3    1 sim   0   4143  0.000524    SIM  SIM     sim  apurou e acertou
+ T-207    agente   6    3 sim   1   8696  0.000922    SIM  SIM     sim  apurou e acertou
+
+
+Dispersao entre rodadas (Aula 12: dispersao antes da media)
+    forma  acertos por rodada   min-max   custo por rodada (US$)       min-max US$             acertou sem apurar
+--------------------------------------------------------------------------------------------------------------
+ workflow  7/7 / 7/7 / 7/7     7-7      0.001946 / 0.001913 / 0.001945 0.001913-0.001946   0
+   agente  5/7 / 6/7 / 7/7     5-7      0.003611 / 0.005134 / 0.004825 0.003611-0.005134   0

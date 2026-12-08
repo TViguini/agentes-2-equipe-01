@@ -16,7 +16,7 @@ Repositório da equipe para a disciplina **Tópicos Especiais em Inteligência A
 
 Triagem de contestações de pagamento na *Aura Pagamentos*, uma fintech fictícia. O analista precisa achar a causa de uma contestação escrita em texto livre, mas as evidências estão espalhadas em cinco consultas.
 
-O Marco 1 compara um *workflow* de rotas fixas com um agente que escolhe as consultas. Veja `docs/canvas.md` e `docs/limitacoes.md`.
+O Marco 1 compara um *workflow* de rotas fixas com um agente que escolhe as consultas. O Marco 2 acrescenta busca na base normativa, memória entre atendimentos e guardrails. Veja `docs/canvas.md`, `docs/limitacoes.md` e `docs/marco2.md`.
 
 ## Como rodar
 
@@ -25,6 +25,8 @@ pip install -r requirements.txt
 cp .env.example .env        # depois edite o .env com sua chave
 python testes.py            # autotestes do Marco 1, sem rede e sem gastar token
 python rodar_benchmark.py   # rodada das duas formas, cerca de 10 min (usa GROQ_API_KEY)
+python testes_marco2.py     # autotestes do Marco 2, sem rede e sem gastar token
+python rodar_marco2.py      # Marco 2: 3 rodadas das duas formas, cerca de 40 min
 python src/exemplo_chamada.py
 ```
 
@@ -35,6 +37,10 @@ python src/exemplo_chamada.py
 .env                  suas chaves. NUNCA vai para o GitHub (está no .gitignore)
 requirements.txt      bibliotecas do projeto
 aura/                 Marco 1: mundo sintético, consultas, workflow, agente e medição
+aura/*2.py, aura/conhecimento.py, aura/memoria.py, aura/guardrails.py
+                      Marco 2: busca na base normativa, memória, guardrails e as duas formas novas
+testes_marco2.py      autotestes do Marco 2, sem rede
+rodar_marco2.py       rodada do Marco 2; grava em resultados_marco2/
 testes.py             autotestes do Marco 1, sem rede
 rodar_benchmark.py    rodada das duas formas; grava em resultados/
 resultados/           tabela e rastro da rodada oficial do Marco 1
@@ -47,6 +53,8 @@ src/agente/           código compartilhado do agente (a partir do Encontro 5)
 dados/                dados sintéticos ou anonimizados. Nada confidencial.
 docs/canvas.md        canvas de problema da equipe
 docs/limitacoes.md    limitações do Marco 1, com rastro
+docs/decisoes-enc11.md  inventário de integrações e decisão sobre multiagente (Encontro 11)
+docs/marco2.md        o que o Marco 2 acrescentou e os resultados
 docs/atas/            ata de cada reunião de equipe
 evals/                casos de teste do agente (a partir do Encontro 13)
 ```
