@@ -75,7 +75,7 @@ def workflow2(chamado: dict, memoria=None) -> dict:
     r = _redigir(chamado, cat, passos, lembranca)
     entrada, saida, chamadas = p1 + p2 + r.usage.prompt_tokens, c1 + c2 + r.usage.completion_tokens, 3
     resposta = r.choices[0].message.content or ""
-    violacoes = checar_saida(resposta, rastro)
+    violacoes = checar_saida(resposta, rastro, chamado["texto"])
     disparos = []
     if violacoes:
         disparos.append(violacoes)
@@ -86,7 +86,7 @@ def workflow2(chamado: dict, memoria=None) -> dict:
              + ". Reescreva corrigindo isso, usando so as evidencias acima."}])
         entrada, saida, chamadas = entrada + r.usage.prompt_tokens, saida + r.usage.completion_tokens, 4
         resposta = r.choices[0].message.content or ""
-        violacoes = checar_saida(resposta, rastro)
+        violacoes = checar_saida(resposta, rastro, chamado["texto"])
 
     consultas = sum(1 for p in passos if p["etapa"] != "politica")
     return {"forma": "workflow", "id": chamado["id"], "categoria": cat,

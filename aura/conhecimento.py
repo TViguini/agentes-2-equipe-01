@@ -60,6 +60,11 @@ ARTIGOS = [
               "lojista nao devolve apos o prazo da KB-003, ou em compra online nao "
               "reconhecida sem autenticacao 3DS. Nao se aplica a Pix nem a compra "
               "presencial com chip e senha, que segue a KB-002."},
+    {"id": "KB-008", "titulo": "Tarifas e anuidade", "vigente": True,
+     "texto": "A anuidade do cartao Aura Black e cobrada uma vez por ano. Cartoes Aura Zero "
+              "sao isentos de anuidade. Cobranca de anuidade em cartao isento e erro de "
+              "cadastro: estornar a tarifa integralmente na proxima fatura e corrigir o produto "
+              "no cadastro. O produto contratado consta no historico do cliente."},
     {"id": "KB-007", "titulo": "Limite disponivel e fatura", "vigente": True,
      "texto": "O limite disponivel considera compras capturadas e reservas pendentes. "
               "Divergencia entre limite e fatura costuma vir de pre-autorizacao ainda "

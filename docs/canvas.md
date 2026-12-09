@@ -44,7 +44,7 @@ No cenário modelado, o analista consulta à mão o extrato, a adquirente, o ant
 - [x] Entrada é não estruturada (texto livre, documento, relato)
 - [x] Requer combinar fontes ou ferramentas de formas que variam por caso
 
-O primeiro item fica desmarcado: as contestações caem em poucas categorias conhecidas. Por isso comparamos um workflow de rotas fixas com um agente, e a medição decidiu entre os dois (seção 10).
+O primeiro item fica desmarcado: as contestações caem em poucas categorias conhecidas. Por isso comparamos um workflow de rotas fixas com um agente, e a medição decidiu entre os dois (seção 10). O Marco 3 mostrou que os casos fora dessas categorias são exatamente os que pedem o agente.
 
 ## 7. Como saberemos que funcionou
 
@@ -74,6 +74,8 @@ Cinco casos de teste, com a resposta esperada:
 
 ## 10. Hipótese e resultado
 
-- **Hipótese:** o workflow basta nos casos rotineiros e custa menos; falha na caução (T-203) e no relato vago (T-204).
-- **Resultado da rodada oficial:** o workflow errou só o T-203 e custou metade. Também acertou o T-204, contrariando a hipótese. O agente achou todas as causas, mas errou o encaminhamento em 4 casos.
-- **Decisão:** workflow como forma principal. Detalhes e rastro em `docs/limitacoes.md`.
+- **Hipótese inicial:** o workflow basta nos casos rotineiros e custa menos; falha na caução (T-203) e no relato vago (T-204).
+- **Marco 1:** o workflow errou só o T-203 e custou metade. Acertou o T-204, contrariando a hipótese. O agente achou todas as causas, mas errou o encaminhamento em 4 casos (`docs/limitacoes.md`).
+- **Marco 2:** com a consulta à adquirente, a busca na base e o guardrail, o workflow acertou 21 de 21 em 3 rodadas, e o agente 18 de 21, custando 2,5 vezes mais (`docs/marco2.md`).
+- **Marco 3:** em 2 casos fora das rotas (T-208 e T-209), o workflow "acertou sem apurar" nas 3 rodadas: inventou a evidência, e o avaliador aprovou. O agente apurou e acertou os dois.
+- **Decisão final:** depende do caso. Workflow para o que cabe nas rotas (21 de 21, 2,85 vezes mais barato); agente para o que não cabe. A regra de escalonamento entre os dois é uma hipótese a validar (`docs/relatorio.md`).

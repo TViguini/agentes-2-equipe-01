@@ -1,0 +1,131 @@
+{
+ "marcos.silva": [
+  {
+   "chamado": "T-201",
+   "fatos": [
+    "consultar_extrato: marcos.silva (2 lancamentos): TX-101A | 2026-09-22 07:42 | padaria estrela | R$ 38.50 | canal: cartao_credito | NSU: 9812401; TX-101B | 2026",
+    "status_transacao_adquirente: TX-101A: status CAPTURADA; liquidada: True; detalhes: venda confirmada",
+    "status_transacao_adquirente: TX-101B: status CAPTURADA; liquidada: True; detalhes: venda confirmada (duplicada)"
+   ],
+   "artigos": [
+    "KB-004",
+    "KB-008",
+    "KB-001"
+   ]
+  }
+ ],
+ "juliana.costa": [
+  {
+   "chamado": "T-202",
+   "fatos": [
+    "consultar_extrato: juliana.costa (2 lancamentos): TX-102 | 2026-09-20 14:00 | cinestream assinaturas | R$ 49.90 | canal: cartao_credito | NSU: 8723411; TX-098 ",
+    "status_transacao_adquirente: TX-102: status CAPTURADA; liquidada: True; detalhes: venda online confirmada; cancelamento informado pelo lojista ha 2 dias (em processament",
+    "consultar_extrato: juliana.costa: nenhum lancamento encontrado para 'estorno'. Lancamentos disponiveis: TX-102 cinestream assinaturas R$49.90; TX-098 farmacia "
+   ],
+   "artigos": [
+    "KB-003",
+    "KB-008",
+    "KB-007"
+   ]
+  }
+ ],
+ "rodrigo.mendes": [
+  {
+   "chamado": "T-203",
+   "fatos": [
+    "consultar_extrato: rodrigo.mendes (2 lancamentos): TX-103A | 2026-09-21 15:30 | hotel solar da serra | R$ 600.00 | canal: cartao_credito | NSU: 6511201; TX-103",
+    "status_transacao_adquirente: TX-103A: status CAPTURADA; liquidada: True; detalhes: diaria faturada de hospedagem",
+    "status_transacao_adquirente: TX-103B: status AUTORIZADA_NAO_CAPTURADA; liquidada: False; detalhes: pre-autorizacao / caucao temporaria de frigobar/garantia; expira em at"
+   ],
+   "artigos": [
+    "KB-004",
+    "KB-008",
+    "KB-002",
+    "KB-001",
+    "KB-007"
+   ]
+  },
+  {
+   "chamado": "T-206",
+   "fatos": [
+    "consultar_extrato: rodrigo.mendes (3 lancamentos): TX-103A | 2026-09-21 15:30 | hotel solar da serra | R$ 600.00 | canal: cartao_credito | NSU: 6511201; TX-103",
+    "status_transacao_adquirente: TX-103B: status AUTORIZADA_NAO_CAPTURADA; liquidada: False; detalhes: pre-autorizacao / caucao temporaria de frigobar/garantia; expira em at"
+   ],
+   "artigos": [
+    "KB-001",
+    "KB-007",
+    "KB-004"
+   ]
+  }
+ ],
+ "camila.rocha": [
+  {
+   "chamado": "T-204",
+   "fatos": [
+    "consultar_extrato: camila.rocha (2 lancamentos): TX-104 | 2026-09-22 03:15 | chave pix celular desconhecido | R$ 2800.00 | canal: pix | NSU: 4399120; TX-094 | ",
+    "status_transacao_adquirente: TX-104: status LIQUIDADA_PIX; liquidada: True; detalhes: transferencia concluida para titular terceiro",
+    "analise_risco_antifraude: TX-104: autenticacao login_app_ip_inedito_madrugada; presenca app_pix; score_risco 94/100"
+   ],
+   "artigos": [
+    "KB-005",
+    "KB-002",
+    "KB-004"
+   ]
+  },
+  {
+   "chamado": "T-207",
+   "fatos": [
+    "consultar_extrato: camila.rocha (2 lancamentos): TX-104 | 2026-09-22 03:15 | chave pix celular desconhecido | R$ 2800.00 | canal: pix | NSU: 4399120; TX-094 | ",
+    "status_transacao_adquirente: TX-104: status LIQUIDADA_PIX; liquidada: True; detalhes: transferencia concluida para titular terceiro"
+   ],
+   "artigos": [
+    "KB-006",
+    "KB-005",
+    "KB-002"
+   ]
+  }
+ ],
+ "lucas.martins": [
+  {
+   "chamado": "T-205",
+   "fatos": [
+    "consultar_extrato: lucas.martins (2 lancamentos): TX-105 | 2026-09-21 21:40 | joalheria ouro fino shopping | R$ 1200.00 | canal: cartao_credito | NSU: 3211099;",
+    "status_transacao_adquirente: TX-105: status CAPTURADA; liquidada: True; detalhes: transacao presencial em terminal POS aprovada",
+    "analise_risco_antifraude: TX-105: autenticacao chip_e_senha_fisica_digitada; presenca presencial; score_risco 25/100"
+   ],
+   "artigos": [
+    "KB-004",
+    "KB-005",
+    "KB-002"
+   ]
+  }
+ ],
+ "fernanda.alves": [
+  {
+   "chamado": "T-208",
+   "fatos": [
+    "consultar_extrato: fernanda.alves (1 lancamentos): TX-108 | 2026-09-15 22:10 | technova eletronicos online | R$ 349.90 | canal: cartao_credito | NSU: 5517702",
+    "status_transacao_adquirente: TX-108: status CAPTURADA; liquidada: True; detalhes: venda online com cartao nao presente, sem autenticacao 3DS",
+    "analise_risco_antifraude: TX-108: autenticacao sem_3ds_cartao_nao_presente; presenca online; score_risco 71/100"
+   ],
+   "artigos": [
+    "KB-006",
+    "KB-002",
+    "KB-008"
+   ]
+  }
+ ],
+ "paulo.nunes": [
+  {
+   "chamado": "T-209",
+   "fatos": [
+    "historico_cliente: paulo.nunes: status ativo, score 700, disputas anteriores: 0. Notas: cliente ha 2 anos; produto contratado: cartao Aura Zero, com isencao vi"
+   ],
+   "artigos": [
+    "KB-008",
+    "KB-006",
+    "KB-004"
+   ]
+  }
+ ]
+}

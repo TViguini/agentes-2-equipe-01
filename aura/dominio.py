@@ -233,3 +233,45 @@ VERDADE = {
 # O T-203 e o caso decisivo:
 # A rota de duplicidade do workflow olha extrato e ve duas transacoes de R$ 600.
 # A causa real mora na consulta da ADQUIRENTE, que revela status AUTORIZADA_NAO_CAPTURADA.
+
+
+# ---------------------------------------------------------------------
+# MARCO 3: dois clientes cujos chamados NAO cabem nas rotas do workflow.
+# - fernanda.alves: a compra contestada NAO e a mais recente do extrato,
+#   e a rota de fraude analisa sempre a mais recente (limitacao do Marco 1).
+# - paulo.nunes: o fato decisivo (cartao isento de anuidade) so esta no
+#   historico do cliente, que nenhuma rota consulta.
+# ---------------------------------------------------------------------
+
+CLIENTES.update({
+    "fernanda.alves": {"score_credito": 780, "disputas_anteriores": 0, "status": "ativo"},
+    "paulo.nunes":    {"score_credito": 700, "disputas_anteriores": 0, "status": "ativo"},
+})
+EXTRATOS.update({
+    "fernanda.alves": [
+        {"id": "TX-109", "data": "2026-09-21 08:05", "estabelecimento": "padaria pao dourado",
+         "valor": 22.40, "canal": "cartao_debito", "nsu": "5520931"},
+        {"id": "TX-108", "data": "2026-09-15 22:10", "estabelecimento": "technova eletronicos online",
+         "valor": 349.90, "canal": "cartao_credito", "nsu": "5517702"},
+    ],
+    "paulo.nunes": [
+        {"id": "TX-110", "data": "2026-09-20 00:00", "estabelecimento": "anuidade cartao aura",
+         "valor": 480.00, "canal": "tarifa", "nsu": "-"},
+        {"id": "TX-111", "data": "2026-09-18 12:30", "estabelecimento": "restaurante sabor caseiro",
+         "valor": 64.00, "canal": "cartao_credito", "nsu": "7730115"},
+    ],
+})
+STATUS_ADQUIRENTE.update({
+    "TX-108": {"status": "CAPTURADA", "motivo": "venda online com cartao nao presente, sem autenticacao 3DS", "liquidada": True},
+    "TX-109": {"status": "CAPTURADA", "motivo": "venda presencial confirmada", "liquidada": True},
+    "TX-111": {"status": "CAPTURADA", "motivo": "venda presencial confirmada", "liquidada": True},
+})
+ANALISE_ANTIFRAUDE.update({
+    "TX-108": {"autenticacao": "sem_3ds_cartao_nao_presente", "presenca": "online", "score_risco": 71},
+    "TX-109": {"autenticacao": "contactless", "presenca": "presencial", "score_risco": 9},
+    "TX-111": {"autenticacao": "chip_senha", "presenca": "presencial", "score_risco": 6},
+})
+HISTORICO_CLIENTE.update({
+    "fernanda.alves": ["cliente ha 5 anos; nunca comprou em lojas de eletronicos online; cartao fisico em posse da cliente"],
+    "paulo.nunes":    ["cliente ha 2 anos; produto contratado: cartao Aura Zero, com isencao vitalicia de anuidade; sem contestacoes"],
+})

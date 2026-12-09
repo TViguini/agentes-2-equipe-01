@@ -1,5 +1,7 @@
-"""Autotestes do Marco 2, sem rede e sem gastar token."""
+"""Autotestes dos Marcos 2 e 3, sem rede e sem gastar token."""
 
+import contextlib
+import io
 import json
 import os
 import pathlib
@@ -10,12 +12,13 @@ from testes import ModeloSimulado, resposta
 
 from aura import llm
 from aura.agente2 import FERRAMENTAS2, agente2
-from aura.casos2 import CHAMADOS2, VERDADE2
+from aura.casos2 import CHAMADOS2, CHAMADOS3, VERDADE2
 from aura.conhecimento import INDICE, acerto_em_k, buscar_politica
-from aura.dominio import analise_risco_antifraude, consultar_extrato, status_transacao_adquirente
-from aura.guardrails import checar_saida, kbs_citados, marcar_retorno
+from aura.dominio import analise_risco_antifraude, consultar_extrato, historico_cliente, status_transacao_adquirente
+from aura.guardrails import checar_saida, kbs_citados, marcar_retorno, prazos, prazos_sem_fonte
 from aura.medicao2 import RESULTADOS2, apurou, quadrante, registrar2
 from aura.memoria import Memoria
+from aura.escalonamento import motivos_para_escalar
 from aura.workflow2 import executar_rota, workflow2
 
 _EVIDENCIA = {
@@ -26,6 +29,8 @@ _EVIDENCIA = {
     "T-205": analise_risco_antifraude("TX-105"),
     "T-206": status_transacao_adquirente("TX-103B"),
     "T-207": analise_risco_antifraude("TX-104"),
+    "T-208": analise_risco_antifraude("TX-108") + " " + status_transacao_adquirente("TX-108"),
+    "T-209": consultar_extrato("paulo.nunes", "anuidade") + " " + historico_cliente("paulo.nunes"),
 }
 
 
@@ -139,19 +144,66 @@ def teste_rodar_marco2_grava_resultados():
     import rodar_marco2
     llm.time.sleep = rodar_marco2.time.sleep = lambda s: None
     respostas = []
-    for _ in CHAMADOS2:
-        respostas += [resposta("duplicidade"), resposta("hotel"), resposta("Conforme KB-001.")]
+    for _ in CHAMADOS3:
+        respostas += [resposta("duplicidade"), resposta("hotel"), resposta("Conforme KB-001."),
+                      resposta("Conforme KB-001.")]
     llm.definir_cliente(ModeloSimulado(respostas))
     pasta = tempfile.mkdtemp()
     antes, sys.argv = os.getcwd(), ["x", "--rodadas", "1", "--formas", "workflow", "--pausa", "0"]
     try:
         os.chdir(pasta)
-        rodar_marco2.main()
-        linhas = pathlib.Path("resultados_marco2/rastro.jsonl").read_text(encoding="utf-8").splitlines()
-        assert len(linhas) == 7 and json.loads(linhas[5])["usou_memoria"]
-        assert "Dispersao" in pathlib.Path("resultados_marco2/tabela.txt").read_text(encoding="utf-8")
+        with contextlib.redirect_stdout(io.StringIO()):   # rodada simulada: nao poluir a tela
+            rodar_marco2.main()
+        linhas = pathlib.Path("resultados_marco3/rastro.jsonl").read_text(encoding="utf-8").splitlines()
+        assert len(linhas) == 9 and json.loads(linhas[5])["usou_memoria"]
+        assert "Dispersao" in pathlib.Path("resultados_marco3/tabela.txt").read_text(encoding="utf-8")
     finally:
         os.chdir(antes)
+
+
+def teste_busca_nos_9_casos():
+    assert sum(acerto_em_k(c["texto"] + " " + _EVIDENCIA[c["id"]], VERDADE2[c["id"]]["kb"], 3)
+               for c in CHAMADOS3) == 9
+
+
+def teste_casos_fora_das_rotas():
+    """Os dois casos novos existem para mostrar o limite das rotas fixas."""
+    t208, t209 = CHAMADOS3[7], CHAMADOS3[8]
+    rota = executar_rota("fraude_nao_reconhecida", t208, "technova")
+    assert rota[0]["argumentos"] == "TX-109"            # analisa a compra errada (a mais recente)
+    assert not apurou(rota, "T-208")
+    for cat in ("duplicidade", "estorno_cancelamento", "fraude_nao_reconhecida"):
+        assert not apurou(executar_rota(cat, t209, "anuidade"), "T-209")   # nenhuma rota le o historico
+    assert "isencao vitalicia" in historico_cliente("paulo.nunes")
+
+
+def teste_guardrail_de_prazos():
+    assert prazos("estorno em ate 48 h") == {(48, "hora")}
+    assert prazos("aguarde 3\u20115 dias uteis") == {(3, "dia"), (5, "dia")}
+    assert prazos("score 94/100, R$ 600,00, em 21/09/2026 07:42") == set()
+    assert prazos("Pix feito as 03:15h, ha 2 dias") == {(2, "dia")}   # horario nao e prazo
+    rastro = [{"etapa": "politica", "saida": buscar_politica("cancelamento assinatura prazo estorno", 3)}]
+    assert prazos_sem_fonte("Aguarde ate 15 dias uteis, em ate 2 faturas.", rastro) == set()
+    assert prazos_sem_fonte("O estorno cai em 48 h.", rastro) == {(48, "hora")}
+    assert prazos_sem_fonte("Voce cancelou ha 2 dias.", rastro, "cancelei ha 2 dias") == set()
+    assert any("48 hora" in v for v in checar_saida("Estorno em 48 h (KB-003).", rastro + [
+        {"etapa": "consultar_extrato", "argumentos": "x", "saida": "..."}]))
+
+
+def teste_regra_de_escalonamento():
+    """Hipotese: escala T-208 e T-209, e nenhum dos 7 casos que cabem nas rotas."""
+    rotas = {"T-201": ("duplicidade", "padaria"), "T-202": ("estorno_cancelamento", "cinestream"),
+             "T-203": ("duplicidade", "hotel"), "T-204": ("fraude_nao_reconhecida", "limite"),
+             "T-205": ("fraude_nao_reconhecida", "joalheria"), "T-206": ("duplicidade", "hotel"),
+             "T-207": ("fraude_nao_reconhecida", "pix"), "T-208": ("fraude_nao_reconhecida", "technova"),
+             "T-209": ("estorno_cancelamento", "anuidade")}
+    escalados = set()
+    for c in CHAMADOS3:
+        cat, termo = rotas[c["id"]]
+        rastro = [{"etapa": "extrair", "saida": termo}] + executar_rota(cat, c, termo)
+        if motivos_para_escalar(c, rastro):
+            escalados.add(c["id"])
+    assert escalados == {"T-208", "T-209"}, escalados
 
 
 if __name__ == "__main__":
@@ -161,4 +213,4 @@ if __name__ == "__main__":
         print(f"ok  {teste.__name__}")
     RESULTADOS2.clear()
     llm.definir_cliente(None)
-    print(f"\n{len(testes)} grupos de testes do Marco 2 passaram, sem rede e sem gastar token.")
+    print(f"\n{len(testes)} grupos de testes dos Marcos 2 e 3 passaram, sem rede e sem gastar token.")

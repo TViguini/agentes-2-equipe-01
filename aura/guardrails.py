@@ -35,7 +35,46 @@ def kbs_recuperados(rastro: list) -> set:
     return achados
 
 
-def checar_saida(resposta: str, rastro: list) -> list:
+# ---------------------------------------------------------------------
+# PRAZOS. O "erro mudo" da Aula 13: "estorno em ate 48 h" passava por tudo.
+# Um prazo na resposta so passa se o mesmo numero, na mesma unidade, aparece
+# em algum artigo recuperado ou em alguma consulta desta trajetoria.
+# ---------------------------------------------------------------------
+
+_UNIDADES = {"h": "hora", "hs": "hora", "hora": "hora", "horas": "hora",
+             "dia": "dia", "dias": "dia", "semana": "semana", "semanas": "semana",
+             "mes": "mes", "meses": "mes", "minuto": "minuto", "minutos": "minuto",
+             "fatura": "fatura", "faturas": "fatura"}
+# (?<![\d:/]) evita ler horario ("03:15h") e data ("21/09") como prazo.
+_PRAZO = re.compile(r"(?<![\d:/])(\d+)(?:\s*(?:-|a|ou|e)\s*(\d+))?\s*(" + "|".join(sorted(_UNIDADES, key=len, reverse=True))
+                    + r")(?![a-z])")
+
+
+def _texto_plano(texto: str) -> str:
+    import unicodedata
+    t = unicodedata.normalize("NFKD", (texto or "").lower())
+    t = "".join(c for c in t if unicodedata.category(c) != "Mn")
+    return re.sub(r"[\u2010-\u2015\u2212]", "-", t).replace("\u00a0", " ").replace("\u202f", " ")
+
+
+def prazos(texto: str) -> set:
+    """{(numero, unidade)} citados. "3-5 dias uteis" vira {(3, dia), (5, dia)}."""
+    achados = set()
+    for a, b, u in _PRAZO.findall(_texto_plano(texto)):
+        for n in (a, b):
+            if n:
+                achados.add((int(n), _UNIDADES[u]))
+    return achados
+
+
+def prazos_sem_fonte(resposta: str, rastro: list, texto_cliente: str = "") -> set:
+    fontes = prazos(texto_cliente)
+    for passo in rastro:
+        fontes |= prazos(passo.get("saida", ""))
+    return prazos(resposta) - fontes
+
+
+def checar_saida(resposta: str, rastro: list, texto_cliente: str = "") -> list:
     """Devolve as violacoes. Lista vazia = a resposta pode sair."""
     violacoes = []
     if not any(p.get("etapa") in CONSULTAS_DE_FATO for p in rastro):
@@ -52,6 +91,8 @@ def checar_saida(resposta: str, rastro: list) -> list:
             violacoes.append(f"cita {kb}, substituido por {art['substituido_por']}")
         elif kb not in recuperados:
             violacoes.append(f"cita {kb} sem te-lo recuperado nesta trajetoria")
+    for n, u in sorted(prazos_sem_fonte(resposta, rastro, texto_cliente)):
+        violacoes.append(f"cita o prazo '{n} {u}' que nao esta em nenhum artigo nem consulta")
     return violacoes
 
 

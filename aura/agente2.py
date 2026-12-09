@@ -80,7 +80,7 @@ def agente2(chamado: dict, memoria=None, max_iteracoes: int = 8, verboso: bool =
 
         if not msg.tool_calls:
             resposta = msg.content or ""
-            violacoes = checar_saida(resposta, rastro)
+            violacoes = checar_saida(resposta, rastro, chamado["texto"])
             if violacoes and not disparos and volta < max_iteracoes:
                 disparos.append(violacoes)
                 rastro.append({"volta": volta, "etapa": "GUARDRAIL", "saida": "; ".join(violacoes)})

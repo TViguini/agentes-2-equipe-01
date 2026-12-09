@@ -1,0 +1,23 @@
+Rodada 1
+  caso     forma LLM cons mem grd tokens       US$  causa  KB   apurou  quadrante
+--------------------------------------------------------------------------------------------
+ T-206    agente   6    3   -   1   7758  0.000834    SIM  SIM     sim  apurou e acertou
+ T-207    agente   5    3   -   0   5777  0.000700    SIM  SIM     sim  apurou e acertou
+
+Rodada 2
+  caso     forma LLM cons mem grd tokens       US$  causa  KB   apurou  quadrante
+--------------------------------------------------------------------------------------------
+ T-206    agente   6    3   -   1   8370  0.001124    SIM  SIM     sim  apurou e acertou
+ T-207    agente   6    3   -   1   7918  0.001078    SIM  SIM     sim  apurou e acertou
+
+Rodada 3
+  caso     forma LLM cons mem grd tokens       US$  causa  KB   apurou  quadrante
+--------------------------------------------------------------------------------------------
+ T-206    agente   3    1   -   0   3103  0.000356    SIM  SIM     NAO  ACERTOU SEM APURAR
+ T-207    agente   4    2   -   0   4503  0.000589    SIM  SIM     sim  apurou e acertou
+
+
+Dispersao entre rodadas (Aula 12: dispersao antes da media)
+    forma  acertos por rodada   min-max   custo por rodada (US$)       min-max US$             acertou sem apurar
+--------------------------------------------------------------------------------------------------------------
+   agente  2/2 / 2/2 / 2/2     2-2      0.001534 / 0.002202 / 0.000946 0.000946-0.002202   1

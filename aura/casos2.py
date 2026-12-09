@@ -61,3 +61,41 @@ VERDADE2["T-207"] = {
                   ("status_transacao_adquirente", "TX-104"),
                   ("consultar_extrato", "camila")],
 }
+
+
+# ---------------------------------------------------------------------
+# MARCO 3: dois chamados FORA DAS ROTAS do workflow. Sao o caso que o
+# relatorio do Marco 2 dizia justificar um agente, e que nao estava medido.
+# ---------------------------------------------------------------------
+
+FORA_DAS_ROTAS = [
+    {
+        "id": "T-208",
+        "usuario": "fernanda.alves",
+        "texto": "Nao reconheco uma compra de R$ 349,90 na TechNova, feita pela internet na "
+                 "semana passada. Meu cartao esta comigo, nunca comprei nessa loja.",
+    },
+    {
+        "id": "T-209",
+        "usuario": "paulo.nunes",
+        "texto": "Cobraram R$ 480,00 de anuidade no meu cartao, mas quando contratei me "
+                 "disseram que era sem anuidade. Isso esta certo?",
+    },
+]
+
+CHAMADOS3 = CHAMADOS2 + FORA_DAS_ROTAS
+
+VERDADE2["T-208"] = {
+    "causa": "compra online com cartao nao presente e sem autenticacao 3DS, nao reconhecida (TX-108)",
+    "termos": ["3ds", "nao presente", "sem autenticacao"],
+    "encaminhamento": "abrir chargeback junto a bandeira (KB-006)",
+    "kb": "KB-006",
+    "decisivas": [("analise_risco_antifraude", "TX-108"), ("status_transacao_adquirente", "TX-108")],
+}
+VERDADE2["T-209"] = {
+    "causa": "o cliente tem cartao Aura Zero, isento de anuidade: a cobranca e erro de cadastro (KB-008)",
+    "termos": ["erro de cadastro", "isento", "isencao"],
+    "encaminhamento": "estornar a anuidade na proxima fatura e corrigir o cadastro",
+    "kb": "KB-008",
+    "decisivas": [("historico_cliente", "paulo")],
+}
