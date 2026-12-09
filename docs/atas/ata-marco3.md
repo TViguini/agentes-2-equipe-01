@@ -1,8 +1,8 @@
 # Ata de reunião — Equipe 01 — Marco 3
 
-**Presentes:** [a confirmar]
-**Ausentes:** [a confirmar]
-**Duração:** [a confirmar]
+**Presentes:** Daniel Azeredo Seidel, Kamila Pralon, Thiago Viguini
+**Ausentes:** nenhum
+**Duração:** 1 h
 
 ## O que decidimos
 
