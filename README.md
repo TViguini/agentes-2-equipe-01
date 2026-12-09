@@ -2,15 +2,15 @@
 
 Repositório da equipe para a disciplina **Tópicos Especiais em Inteligência Artificial — Agentes Inteligentes e suas Aplicações** (IFES Serra, 2026/2).
 
-> **Primeira coisa a fazer:** preencha a tabela abaixo e a seção "Nosso problema". Depois siga `PRIMEIROS_PASSOS.md`.
-
 ## Equipe
 
-| Nome | Usuário no GitHub | Pasta de trabalho |
+| Nome | Usuário no GitHub | Laboratórios individuais |
 |---|---|---|
-| | | `src/membros/Daniel/` |
-| | | `src/membros/Claude/` |
-| | | `src/membros/Gemini/` |
+| Daniel Azeredo Seidel | [Daniel-Seidel-tech](https://github.com/Daniel-Seidel-tech) | `enc02_daniel_seidel.ipynb` a `enc07_DanielSeidel.ipynb` |
+| Kamila Pralon | [kamilapralon](https://github.com/kamilapralon) | `enc02_kamila_pralon.ipynb` a `enc09_kamila.ipynb` |
+| Thiago Viguini | [TViguini](https://github.com/TViguini) | `enc02_ThiagoViguini.ipynb` e `enc05_ThiagoViguini.ipynb` |
+
+Os notebooks dos laboratórios ficam na raiz do repositório, um arquivo por integrante. O projeto da equipe (Marcos 1 a 3) está em `aura/` e `docs/`.
 
 ## Nosso problema
 
